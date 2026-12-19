@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/BurntSushi/toml"
@@ -265,8 +266,8 @@ func extractScalarGap(v any) *int64 {
 		return &i
 	case []any:
 		// Array form - look for scalar default at the end.
-		for i := len(val) - 1; i >= 0; i-- {
-			if scalar := extractScalarGap(val[i]); scalar != nil {
+		for _, item := range slices.Backward(val) {
+			if scalar := extractScalarGap(item); scalar != nil {
 				return scalar
 			}
 		}
@@ -370,7 +371,6 @@ func WriteAtomic(path, content string) error {
 	}
 
 	// Atomic rename.
-	//nolint:gosec // Path is user-provided via CLI flags and processed through ExpandPath
 	if renameErr := os.Rename(tmpPath, path); renameErr != nil {
 		return fmt.Errorf("rename temp file: %w", renameErr)
 	}
