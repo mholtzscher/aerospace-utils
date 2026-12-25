@@ -551,8 +551,8 @@ schema = 3
     version = "v0.2.0"
     hash = "sha256-m56XF350CsHgKsbCTQ0Q1Joz2/a+S4+fnkMCx2upJ4Q="
   [mod."github.com/urfave/cli/v3"]
-    version = "v3.15.2"
-    hash = "sha256-6BhwiH0Z4e30XIsHGfk5SsQWdxlk7Ya0QQd4SV88PJY="
+    version = "v3.16.1"
+    hash = "sha256-EbDJWt6cKlwKnvC8LzCOvwHCwNkZZQK0Q978qDMJ6Rk="
   [mod."github.com/uudashr/gocognit"]
     version = "v1.3.0"
     hash = "sha256-O8/4FDsQbOM9Pf4swWy7yzXQt5qQItLii0LT9uWap50="
